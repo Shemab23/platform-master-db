@@ -4,7 +4,6 @@ import path from "node:path";
 import type { ConnectionOptions } from "node:tls";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
-import { env } from "../../config/env.js";
 import * as schema from "./schema.js";
 
 const controlUrl = process.env.CONTROL_DATABASE_URL;
@@ -21,7 +20,7 @@ export const supabaseSsl: ConnectionOptions = {
 };
 
 export const controlPool = new Pool({
-  connectionString: env.CONTROL_DATABASE_URL,
+  connectionString: process.env.CONTROL_DATABASE_URL,
   max: 5,
   ssl: supabaseSsl,
 });
