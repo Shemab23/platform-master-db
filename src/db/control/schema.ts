@@ -9,7 +9,7 @@ import {
   timestamp,
   uuid,
 } from "drizzle-orm/pg-core";
-
+// hy
 export const tenantStatus = pgEnum("tenant_status", ["ACTIVE", "SUSPENDED"]);
 
 export const planTier = pgEnum("plan_tier", ["SILO", "POOL"]);
