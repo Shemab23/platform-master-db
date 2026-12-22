@@ -4,9 +4,12 @@ import {
   createHmac,
   randomBytes,
 } from "node:crypto";
+import "dotenv/config";
 // import { env } from "../config/env.js";
 
 const env = process.env.ENCRYPTION_KEY?.trim();
+console.log(env);
+
 if (!env) {
   throw new Error("ENCRYPTION_KEY is required");
 }
