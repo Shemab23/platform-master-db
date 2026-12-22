@@ -5,22 +5,23 @@ import {
   randomBytes,
 } from "node:crypto";
 import "dotenv/config";
-// import { env } from "../config/env.js";
 
-const env = process.env.ENCRYPTION_KEY?.trim();
-console.log(env);
+const rawKey = process.env.ENCRYPTION_KEY?.trim();
 
-if (!env) {
+if (!rawKey) {
   throw new Error("ENCRYPTION_KEY is required");
 }
 
 function getKey(encryptionKey: string): Buffer {
-  const trimmed = encryptionKey;
-  const isHex = /^[0-9a-fA-F]{64}$/.test(trimmed);
-  return Buffer.from(trimmed, isHex ? "hex" : "base64");
+  const isHex = /^[0-9a-fA-F]{64}$/.test(encryptionKey);
+  const buf = Buffer.from(encryptionKey, isHex ? "hex" : "base64");
+  if (buf.length !== 32) {
+    throw new Error("ENCRYPTION_KEY must decode to exactly 32 bytes");
+  }
+  return buf;
 }
 
-const KEY = getKey(env);
+const KEY = getKey(rawKey);
 
 export interface EncryptedSecret {
   data: string;
