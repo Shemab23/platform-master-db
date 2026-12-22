@@ -4,15 +4,20 @@ import {
   createHmac,
   randomBytes,
 } from "node:crypto";
-import { env } from "../config/env.js";
+// import { env } from "../config/env.js";
 
-function getKey(): Buffer {
-  const trimmed = env.ENCRYPTION_KEY.trim();
+const env = process.env.ENCRYPTION_KEY?.trim();
+if (!env) {
+  throw new Error("ENCRYPTION_KEY is required");
+}
+
+function getKey(encryptionKey: string): Buffer {
+  const trimmed = encryptionKey;
   const isHex = /^[0-9a-fA-F]{64}$/.test(trimmed);
   return Buffer.from(trimmed, isHex ? "hex" : "base64");
 }
 
-const KEY = getKey();
+const KEY = getKey(env);
 
 export interface EncryptedSecret {
   data: string;

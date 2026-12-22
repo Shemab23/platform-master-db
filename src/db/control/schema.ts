@@ -89,6 +89,17 @@ export const platformAuditLogs = pgTable(
   ],
 );
 
+export const featureFlagsCatalog = pgTable("feature_flags", {
+  key: text("key").primaryKey(),
+  label: text("label").notNull(),
+  description: text("description").notNull().default(""),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+});
+
+export type FeatureFlagDefinition = typeof featureFlagsCatalog.$inferSelect;
+export type NewFeatureFlagDefinition = typeof featureFlagsCatalog.$inferInsert;
 export type Tenant = typeof tenants.$inferSelect;
 export type NewTenant = typeof tenants.$inferInsert;
 export type TenantConnection = typeof tenantConnections.$inferSelect;

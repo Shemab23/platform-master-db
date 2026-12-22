@@ -1,3 +1,4 @@
+import "dotenv/config";
 import fs from "node:fs";
 import path from "node:path";
 import type { ConnectionOptions } from "node:tls";
@@ -6,9 +7,14 @@ import { Pool } from "pg";
 import { env } from "../../config/env.js";
 import * as schema from "./schema.js";
 
+const controlUrl = process.env.CONTROL_DATABASE_URL;
+if (!controlUrl) {
+  throw new Error("CONTROL_DATABASE_URL is required");
+}
+
 export const supabaseSsl: ConnectionOptions = {
   ca: fs.readFileSync(
-    path.resolve(process.cwd(), "certs/supabase-ca.crt"),
+    path.resolve(process.cwd(), "certs/prod-ca-2021.crt"),
     "utf8",
   ),
   rejectUnauthorized: true,
