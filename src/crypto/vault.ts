@@ -1,0 +1,59 @@
+import {
+  createCipheriv,
+  createDecipheriv,
+  createHmac,
+  randomBytes,
+} from "node:crypto";
+import { env } from "../config/env.js";
+
+function getKey(): Buffer {
+  const trimmed = env.ENCRYPTION_KEY.trim();
+  const isHex = /^[0-9a-fA-F]{64}$/.test(trimmed);
+  return Buffer.from(trimmed, isHex ? "hex" : "base64");
+}
+
+const KEY = getKey();
+
+export interface EncryptedSecret {
+  data: string;
+  iv: string;
+  authTag: string;
+}
+
+export function encryptUrl(url: string, tenantId: string): EncryptedSecret {
+  const iv = randomBytes(12);
+  const cipher = createCipheriv("aes-256-gcm", KEY, iv);
+  cipher.setAAD(Buffer.from(tenantId, "utf8"));
+
+  const data = Buffer.concat([cipher.update(url, "utf8"), cipher.final()]);
+  const authTag = cipher.getAuthTag();
+
+  return {
+    data: data.toString("base64"),
+    iv: iv.toString("base64"),
+    authTag: authTag.toString("base64"),
+  };
+}
+
+export function decryptUrl(
+  encrypted: EncryptedSecret,
+  tenantId: string,
+): string {
+  const iv = Buffer.from(encrypted.iv, "base64");
+  const authTag = Buffer.from(encrypted.authTag, "base64");
+  const ciphertext = Buffer.from(encrypted.data, "base64");
+
+  const decipher = createDecipheriv("aes-256-gcm", KEY, iv);
+  decipher.setAAD(Buffer.from(tenantId, "utf8"));
+  decipher.setAuthTag(authTag);
+
+  const plaintext = Buffer.concat([
+    decipher.update(ciphertext),
+    decipher.final(),
+  ]);
+  return plaintext.toString("utf8");
+}
+
+export function fingerprint(url: string): string {
+  return createHmac("sha256", KEY).update(url, "utf8").digest("hex");
+}

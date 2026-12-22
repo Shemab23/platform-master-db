@@ -1,0 +1,45 @@
+{
+  "name": "platform_master_db",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "tsx src/server.ts",
+    "typecheck": "tsc --noEmit",
+    "db:control:generate": "drizzle-kit generate --config drizzle.control.config.ts",
+    "db:control:migrate": "drizzle-kit migrate --config drizzle.control.config.ts",
+    "db:data:generate": "drizzle-kit generate --config drizzle.data.config.ts",
+    "cli:admin:create": "tsx src/cli/admin-create.ts",
+    "cli:tenant:create": "tsx src/cli/tenant-create.ts",
+    "cli:tenant:migrate": "tsx src/cli/tenant-migrate.ts",
+    "cli:keepalive": "tsx src/cli/keepalive.ts",
+    "admin": "tsx src/cli/admin-tui.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@clack/prompts": "^1.9.0",
+    "@node-rs/argon2": "^2.2.2",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^18.0.10",
+    "drizzle-orm": "^0.45.4",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "jose": "^6.3.1",
+    "lru-cache": "^11.6.6",
+    "pg": "^8.23.1",
+    "tsx": "^4.23.16",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/cookie-parser": "^1.4.10",
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.19.5",
+    "@types/pg": "^8.23.1",
+    "drizzle-kit": "^0.31.11",
+    "typescript": "^7.1.2"
+  }
+}
